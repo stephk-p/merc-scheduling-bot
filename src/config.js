@@ -1,6 +1,7 @@
 // Friendly names for IDs reused across this file.
 export const UMAD_GUILD_ID = '1529143174872825916'; // "Ultimate Mercenary Acquisition Division"
 export const MERCS_ROLE_ID = '1529562550348288040'; // UMAD: "mercs"
+export const PROSPECT_ROLE_ID = '1532522207648153680;' // UMAD: "prospect"
 export const OVERSEER_ROLE_ID = '1551648248593256498'; // UMAD: "overseer"
 export const CLIENT_ROLE_ID = '1529564460660818112'; // UMAD: "client" — never gets the active roster role on its own
 
@@ -26,9 +27,9 @@ export const BOT_OWNER_ID = '103037694984073216';
 export const SERVER_RULES = {
   [UMAD_GUILD_ID]: {
     commandRoles: [OVERSEER_ROLE_ID],
-    signupRoles: [MERCS_ROLE_ID],
-    preferenceRoles: [MERCS_ROLE_ID],
-    pingRole: MERCS_ROLE_ID,
+    signupRoles: [MERCS_ROLE_ID, PROSPECT_ROLE_ID],
+    preferenceRoles: [MERCS_ROLE_ID, PROSPECT_ROLE_ID],
+    pingRole: [MERCS_ROLE_ID, PROSPECT_ROLE_ID],
   },
 };
 
