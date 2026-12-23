@@ -642,10 +642,19 @@ function displayHeader(run) {
 
 /** What a new run post pings: the server's ping role if it has one (see config.js), otherwise @here. */
 function pingFor(guildId) {
-  const roleId = SERVER_RULES[guildId]?.pingRole;
-  return roleId
-    ? { text: `<@&${roleId}>`, allowedMentions: { roles: [roleId] }, roleId }
-    : { text: '@here', allowedMentions: { parse: ['everyone'] }, roleId: null };
+  const roleId = SERVER_RULES[guildId]?.pingRoles ?? [];
+
+  return roleId.length > 0
+    ? {
+        text: roleId.map(id => `<@&${id}>`).join(' '),
+        allowedMentions: { roles: roleId },
+        roleId,
+      }
+    : {
+        text: '@here',
+        allowedMentions: { parse: ['everyone'] },
+        roleId: [],
+      };
 }
 
 // The clearee is shown by name in the run post instead of being @mentioned, unless they're a
