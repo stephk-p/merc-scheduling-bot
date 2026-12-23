@@ -29,7 +29,7 @@ export const SERVER_RULES = {
     commandRoles: [OVERSEER_ROLE_ID],
     signupRoles: [MERCS_ROLE_ID, PROSPECT_ROLE_ID],
     preferenceRoles: [MERCS_ROLE_ID, PROSPECT_ROLE_ID],
-    pingRole: [MERCS_ROLE_ID, PROSPECT_ROLE_ID],
+    pingRoles: [MERCS_ROLE_ID, PROSPECT_ROLE_ID],
   },
 };
 
